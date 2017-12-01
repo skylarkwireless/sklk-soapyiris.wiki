@@ -55,6 +55,18 @@ The plugin module will be built and installed into the SoapySDR modules director
     sudo make install
 
 ^^^^^^^^^^^^^^^^^^^^^^^
+Linux thread priority
+^^^^^^^^^^^^^^^^^^^^^^^
+
+The remote priority specifies the scheduling priority of the server forwarding threads. SoapyIris use an elevated priority for the streaming threads to reduce latency and to avoid potential hiccups like overflows and underflows. Users may need to tweak their system configuration to allow elevated thread priority as a non-root user. The driver will print a warning if the thread priority setting is not possible.
+
+To allow elevated priority on linux, edit /etc/security/limits.conf and add the following line for your username:
+
+::
+
+    <username> hard rtprio 99
+
+^^^^^^^^^^^^^^^^^^^^^^^
 Iris Python GUI
 ^^^^^^^^^^^^^^^^^^^^^^^
 
