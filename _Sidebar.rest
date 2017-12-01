@@ -9,4 +9,6 @@
 Resources
 --------------------------------------------
 
-* TODO
+* `Basic device tests`_
+
+.. _`Basic device tests`: https://github.com/skylarkwireless/sklk-soapyiris/blob/master/tests/README.md
