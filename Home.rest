@@ -12,17 +12,27 @@ but can exceed gigabit rate with additional hardware platforms provided by Skyla
 
 .. contents:: Soapy Iris table of contents
 
-^^^^^^^^^^^^^^^^^^^^^^^
-Installers
-^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Installing Iris support
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-TODO: This is a new repo installers will be available in time.
+SoapyIris can be installed from pre-built installers for several chosen platforms, or can be easily installed from source with the appropriate development environment.
+
+--------------------
+Pre-built installers
+--------------------
+
+**TODO:** This is a new repo and installers will be available in time.
 We plan to support installers for Ubuntu via myriadrf's drivers PPA,
 macosx via a homebrew recipe, and windows via PothosSDR installer.
 
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+--------------------
+Building from source
+--------------------
+
++++++++++++++++
 Dependencies
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++++++++++++++++
 
 SoapyIris depends on SoapySDR as a compile time dependency,
 and SoapyRemote as a runtime dependency for network device communication.
@@ -37,9 +47,9 @@ Or install SoapySDR packages on Ubuntu:
     sudo apt-get update
     sudo apt-get install libsoapysdr-dev soapysdr-module-remote
 
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Building Soapy Iris
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++++++++++++++++
+Building with CMake
++++++++++++++++
 
 The CMake build system will locate SoapySDR development files on your system.
 The plugin module will be built and installed into the SoapySDR modules directories.
@@ -54,11 +64,15 @@ The plugin module will be built and installed into the SoapySDR modules director
     make
     sudo make install
 
-^^^^^^^^^^^^^^^^^^^^^^^
-Linux thread priority
-^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Post installation tasks
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The remote priority specifies the scheduling priority of the server forwarding threads. SoapyIris use an elevated priority for the streaming threads to reduce latency and to avoid potential hiccups like overflows and underflows. Users may need to tweak their system configuration to allow elevated thread priority as a non-root user. The driver will print a warning if the thread priority setting is not possible.
+--------------------
+Linux thread priority
+--------------------
+
+The remote priority specifies the scheduling priority of the server forwarding threads. SoapyIris uses an elevated priority for the streaming threads to reduce latency and to avoid potential hiccups like overflows and underflows. Users may need to tweak their system configuration to allow elevated thread priority as a non-root user. The driver will print a warning if the thread priority setting is not possible.
 
 To allow elevated priority on linux, edit /etc/security/limits.conf and add the following line for your username:
 
@@ -66,9 +80,13 @@ To allow elevated priority on linux, edit /etc/security/limits.conf and add the 
 
     <username> hard rtprio 99
 
-^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Getting started
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+--------------------
 Iris Python GUI
-^^^^^^^^^^^^^^^^^^^^^^^
+--------------------
 
 The SoapyIris repository provides a simple graphical application
 written in Qt and Python3 that provides a simple spectrum analyzer
@@ -76,9 +94,9 @@ and signal generator SDR application for and Iris module.
 
 * TODO (screenshot and instructions)
 
-^^^^^^^^^^^^^^^^^^^^^^^
+--------------------
 Locating Iris modules
-^^^^^^^^^^^^^^^^^^^^^^^
+--------------------
 
 Find Iris modules on a local network with SoapySDRUtil:
 
@@ -110,9 +128,9 @@ Find Iris modules on a local network with SoapySDRUtil:
       serial = YYYY
 
 
-^^^^^^^^^^^^^^^^^^^^^^^
+--------------------
 Probing an Iris module
-^^^^^^^^^^^^^^^^^^^^^^^
+--------------------
 
 Probe is a useful tool to query available hardware and version numbers from a device on the network:
 
