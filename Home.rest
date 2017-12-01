@@ -2,13 +2,13 @@
 Iris device support
 ==================================================================
 
-.. image:: https://raw.githubusercontent.com/wiki/skylarkwireless/sklk-soapyiris/images/iris_cbrs.jpeg
-
 Skylark's Iris module is a network-based SDR device which is supported under the SoapySDR API.
 The Iris supports dual channel transmit and receive, high rate streaming,
 and device synchronization with timestamps and burst controls.
-Streaming rates are limited to to gigabit ethernet when using the RJ45 connection,
+Streaming rates are limited to to gigabit Ethernet when using the RJ45 connection,
 but can exceed gigabit rate with additional hardware platforms provided by Skylark.
+
+.. image:: https://raw.githubusercontent.com/wiki/skylarkwireless/sklk-soapyiris/images/iris_cbrs.jpeg
 
 .. contents:: Soapy Iris table of contents
 
@@ -166,17 +166,6 @@ Probe is a useful tool to query available hardware and version numbers from a de
       Supports AGC: NO
       Stream formats: CF32, CS16, CS12, CS8
       Native format: CS12 [full-scale=2047]
-      Stream args:
-         * Remote Format - The stream format used on the remote device.
-           [key=remote:format, default=CS16, type=string, options=(CS8, CS12, CS16, CF32)]
-         * Remote Scale - The factor used to scale remote samples to full-scale floats.
-           [key=remote:scale, default=32767.000000, type=float]
-         * Remote MTU - The maximum datagram transfer size in bytes.
-           [key=remote:mtu, units=bytes, default=1500, type=int]
-         * Remote Window - The size of the kernel socket buffer in bytes.
-           [key=remote:window, units=bytes, default=44040192, type=int]
-         * Remote Priority - Specify the scheduling priority of the server forwarding threads.
-           [key=remote:priority, default=0.500000, type=float, range=[-1, 1]]
       Antennas: TRX, RX, LB1, LB2
       Full gain range: [-12, 61] dB
         LNA gain range: [0, 30] dB
@@ -215,55 +204,7 @@ Probe is a useful tool to query available hardware and version numbers from a de
     ----------------------------------------------------
     -- RX Channel 1
     ----------------------------------------------------
-      Full-duplex: YES
-      Supports AGC: NO
-      Stream formats: CF32, CS16, CS12, CS8
-      Native format: CS12 [full-scale=2047]
-      Stream args:
-         * Remote Format - The stream format used on the remote device.
-           [key=remote:format, default=CS16, type=string, options=(CS8, CS12, CS16, CF32)]
-         * Remote Scale - The factor used to scale remote samples to full-scale floats.
-           [key=remote:scale, default=32767.000000, type=float]
-         * Remote MTU - The maximum datagram transfer size in bytes.
-           [key=remote:mtu, units=bytes, default=1500, type=int]
-         * Remote Window - The size of the kernel socket buffer in bytes.
-           [key=remote:window, units=bytes, default=44040192, type=int]
-         * Remote Priority - Specify the scheduling priority of the server forwarding threads.
-           [key=remote:priority, default=0.500000, type=float, range=[-1, 1]]
-      Antennas: TRX, RX, LB1, LB2
-      Full gain range: [-12, 61] dB
-        LNA gain range: [0, 30] dB
-        TIA gain range: [0, 12] dB
-        PGA gain range: [-12, 19] dB
-      Full freq range: [20, 3810] MHz
-        RF freq range: [30, 3800] MHz
-        BB freq range: [-10, 10] MHz
-      Tune args:
-         * LO Offset - Tune the LO with an offset and compensate with the baseband CORDIC.
-           [key=OFFSET, units=Hz, default=0.0, type=float, range=[-1e+07, 1e+07]]
-         * BB - Specify a specific value for this component or IGNORE to skip tuning it.
-           [key=BB, units=Hz, default=DEFAULT, type=float, range=[-1e+07, 1e+07], options=(DEFAULT, IGNORE)]
-      Sample rates: 0.625, 1.25, 2.5, 5, 10 MSps
-      Filter bandwidths: [1, 60] MHz
-      Other Settings:
-         * TSP enable - call the TSP enable routine.
-           Call with true (enable) to reapply default settings.
-           [key=TSP_ENABLE, default=true, type=bool]
-         * BB enable - call the baseband enable routine.
-           Call with true (enable) to reapply default settings.
-           [key=BB_ENABLE, default=true, type=bool]
-         * RF enable - call the RF front-end enable routine.
-           Call with true (enable) to reapply default settings.
-           [key=RF_ENABLE, default=true, type=bool]
-         * LO enable - call the LO synthesizer enable routine.
-           Call with true before re-tuning the center frequency.
-           [key=LO_ENABLE, default=true, type=bool]
-         * siggen level - set the digital signal generator for a constant valued output.
-           [key=TSP_TSG_CONST, type=int, range=[0, 32768]]
-         * RBB path - set the RX baseband input path.
-           Use BYP, LBF, HBF for bypassing or filter path.
-           Use LB_BYP, LB_LBF, LB_HBF for loopback versions.
-           [key=RBB_SET_PATH, type=string, options=(BYP, LBF, HBF, LB_BYP, LB_LBF, LB_HBF)]
+      ....
 
     ----------------------------------------------------
     -- TX Channel 0
@@ -276,16 +217,6 @@ Probe is a useful tool to query available hardware and version numbers from a de
          * Tx replay mode - Enable the transmit replay mode (default off).
            Replay mode causes the last transmit burst to be replayed repeatedly.
            [key=REPLAY, default=false, type=bool]
-         * Remote Format - The stream format used on the remote device.
-           [key=remote:format, default=CS16, type=string, options=(CS8, CS12, CS16, CF32)]
-         * Remote Scale - The factor used to scale remote samples to full-scale floats.
-           [key=remote:scale, default=32767.000000, type=float]
-         * Remote MTU - The maximum datagram transfer size in bytes.
-           [key=remote:mtu, units=bytes, default=1500, type=int]
-         * Remote Window - The size of the kernel socket buffer in bytes.
-           [key=remote:window, units=bytes, default=44040192, type=int]
-         * Remote Priority - Specify the scheduling priority of the server forwarding threads.
-           [key=remote:priority, default=0.500000, type=float, range=[-1, 1]]
       Antennas: TRX
       Full gain range: [0, 52] dB
         PAD gain range: [-52, 0] dB
@@ -329,63 +260,7 @@ Probe is a useful tool to query available hardware and version numbers from a de
     ----------------------------------------------------
     -- TX Channel 1
     ----------------------------------------------------
-      Full-duplex: YES
-      Supports AGC: NO
-      Stream formats: CF32, CS16, CS12, CS8
-      Native format: CS12 [full-scale=2047]
-      Stream args:
-         * Tx replay mode - Enable the transmit replay mode (default off).
-           Replay mode causes the last transmit burst to be replayed repeatedly.
-           [key=REPLAY, default=false, type=bool]
-         * Remote Format - The stream format used on the remote device.
-           [key=remote:format, default=CS16, type=string, options=(CS8, CS12, CS16, CF32)]
-         * Remote Scale - The factor used to scale remote samples to full-scale floats.
-           [key=remote:scale, default=32767.000000, type=float]
-         * Remote MTU - The maximum datagram transfer size in bytes.
-           [key=remote:mtu, units=bytes, default=1500, type=int]
-         * Remote Window - The size of the kernel socket buffer in bytes.
-           [key=remote:window, units=bytes, default=44040192, type=int]
-         * Remote Priority - Specify the scheduling priority of the server forwarding threads.
-           [key=remote:priority, default=0.500000, type=float, range=[-1, 1]]
-      Antennas: TRX
-      Full gain range: [0, 52] dB
-        PAD gain range: [-52, 0] dB
-      Full freq range: [15, 3815] MHz
-        RF freq range: [30, 3800] MHz
-        BB freq range: [-40, 40] MHz
-      Tune args:
-         * LO Offset - Tune the LO with an offset and compensate with the baseband CORDIC.
-           [key=OFFSET, units=Hz, default=0.0, type=float, range=[-4e+07, 4e+07]]
-         * BB - Specify a specific value for this component or IGNORE to skip tuning it.
-           [key=BB, units=Hz, default=DEFAULT, type=float, range=[-4e+07, 4e+07], options=(DEFAULT, IGNORE)]
-      Sample rates: 2.5, 5, 10, 20, 40 MSps
-      Filter bandwidths: [0.8, 16], [28, 60] MHz
-      Other Settings:
-         * TSP enable - call the TSP enable routine.
-           Call with true (enable) to reapply default settings.
-           [key=TSP_ENABLE, default=true, type=bool]
-         * BB enable - call the baseband enable routine.
-           Call with true (enable) to reapply default settings.
-           [key=BB_ENABLE, default=true, type=bool]
-         * RF enable - call the RF front-end enable routine.
-           Call with true (enable) to reapply default settings.
-           [key=RF_ENABLE, default=true, type=bool]
-         * LO enable - call the LO synthesizer enable routine.
-           Call with true before re-tuning the center frequency.
-           [key=LO_ENABLE, default=true, type=bool]
-         * siggen level - set the digital signal generator for a constant valued output.
-           [key=TSP_TSG_CONST, type=int, range=[0, 32768]]
-         * TBB loopback - enable TX baseband loopback.
-           [key=TBB_ENABLE_LOOPBACK, type=string, options=(LB_DISCONNECTED, LB_DAC_CURRENT, LB_LB_LADDER, LB_MAIN_TBB)]
-         * FPGA Tx siggen level - set the FPGA's TX digital signal generator
-           for a constant valued output. When FPGA_TX_TEST is 'false',
-           this value drives the TX FPGA CORDIC when no user stream is applied.
-           When FPGA_TX_TEST is 'true', this value directly drives the TX DIQ bus.
-           [key=FPGA_TSG_CONST, type=int, range=[0, 32768]]
-         * Tx enable override - Force the RF module to be held in transmit mode.
-           This is useful for generating dummy signals in the PL or LMS7,
-           while the DAC active signal is being otherwise ignored by logic.
-           [key=TX_ENB_OVERRIDE, default=false, type=bool]
+      ....
 
     [INFO] Power down and cleanup
 
